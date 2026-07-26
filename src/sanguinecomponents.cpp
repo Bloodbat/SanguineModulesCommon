@@ -1063,33 +1063,34 @@ namespace sanguineCommonCode {
 		SanguineModule* sanguineModule = dynamic_cast<SanguineModule*>(this->module);
 		assert(sanguineModule);
 
-		if (bShowSanguineOptions) {
-			menu->addChild(new MenuSeparator);
-
-			menu->addChild(createSubmenuItem("Sanguine Modules options", "",
-				[=](Menu* menu) {
-					menu->addChild(createBoolPtrMenuItem("Event driven cable detection", "", &sanguineModule->bEventDrivenCables));
-				}
-			));
-		}
-
 		menu->addChild(new MenuSeparator);
 
-		menu->addChild(createSubmenuItem("Sanguine Modules themes", "",
+		menu->addChild(createSubmenuItem("Sanguine modules options", "",
 			[=](Menu* menu) {
-				menu->addChild(createMenuLabel("Applies to current module"));
-				menu->addChild(createIndexSubmenuItem("Module", sanguineThemes::faceplateMenuLabels,
-					[=]() { return static_cast<int>(sanguineModule->currentTheme); },
-					[=](int i) { sanguineModule->setModuleTheme(i); }
+				menu->addChild(createSubmenuItem("Themes", "",
+					[=](Menu* menu) {
+						menu->addChild(createMenuLabel("Applies to current module"));
+						menu->addChild(createIndexSubmenuItem("Module", sanguineThemes::faceplateMenuLabels,
+							[=]() { return static_cast<int>(sanguineModule->currentTheme); },
+							[=](int i) { sanguineModule->setModuleTheme(i); }
+						));
+
+						menu->addChild(new MenuSeparator);
+
+						menu->addChild(createMenuLabel("Applies across Sanguine modules"));
+						menu->addChild(createIndexSubmenuItem("Default", sanguineThemes::faceplateMenuLabels,
+							[=]() { return static_cast<int>(sanguineThemes::defaultTheme); },
+							[=](int i) { sanguineThemes::setDefaultSanguineTheme(i); sanguineModule->setModuleTheme(i); }
+						));
+					}
 				));
 
-				menu->addChild(new MenuSeparator);
+				if (bShowSanguineOptions) {
+					menu->addChild(new MenuSeparator);
 
-				menu->addChild(createMenuLabel("Applies across Sanguine modules"));
-				menu->addChild(createIndexSubmenuItem("Default", sanguineThemes::faceplateMenuLabels,
-					[=]() { return static_cast<int>(sanguineThemes::defaultTheme); },
-					[=](int i) { sanguineThemes::setDefaultSanguineTheme(i); sanguineModule->setModuleTheme(i); }
-				));
+					menu->addChild(createMenuLabel("Applies to current module"));
+					menu->addChild(createBoolPtrMenuItem("Event driven cable detection", "", &sanguineModule->bEventDrivenCables));
+				}
 			}
 		));
 	}
