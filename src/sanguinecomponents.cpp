@@ -956,15 +956,12 @@ namespace sanguineCommonCode {
 				currentTheme = sanguineThemes::FaceplateThemes(themeValue);
 			}
 		}
-
-		getJsonBoolean(rootJ, "eventDrivenCables", bEventDrivenCables);
 	}
 
 	json_t* SanguineModule::dataToJson() {
 		json_t* rootJ = json_object();
 		setJsonBoolean(rootJ, "uniqueSanguineTheme", bUniqueTheme);
 		setJsonInt(rootJ, "sanguineModuleTheme", static_cast<int>(currentTheme));
-		setJsonBoolean(rootJ, "eventDrivenCables", bEventDrivenCables);
 
 		return rootJ;
 	}
@@ -1084,13 +1081,6 @@ namespace sanguineCommonCode {
 						));
 					}
 				));
-
-				if (bShowSanguineOptions) {
-					menu->addChild(new MenuSeparator);
-
-					menu->addChild(createMenuLabel("Applies to current module"));
-					menu->addChild(createBoolPtrMenuItem("Event driven cable detection", "", &sanguineModule->bEventDrivenCables));
-				}
 			}
 		));
 	}
