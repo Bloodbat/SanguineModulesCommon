@@ -1,7 +1,6 @@
 #pragma once
 
 #include "rack.hpp"
-#include <time.h>
 
 #ifdef CARDINALMUTANTS
 #define sanguineCommonCode mutantsCommonCode
@@ -18,8 +17,7 @@ rack::math::Vec centerWidgetInMillimeters(rack::widget::Widget *theWidget,
                                           const float x, const float y);
 
 inline long long getSystemTimeMs() {
-  clock_t now = clock();
-  return static_cast<long long>(now * 1000.0 / CLOCKS_PER_SEC);
+  return static_cast<long long>(rack::system::getTime() * 1000);
 }
 
 inline bool strToUInt32(const char *inString, uint32_t &value) {
